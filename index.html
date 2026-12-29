@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROFFESION | Software & Game Developer</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        midnight: '#0B0F19',
+                        surface: '#131A2A',
+                        surfaceHover: '#192236',
+                        borderSlate: '#1E293B',
+                        brandBlue: '#3B82F6',
+                        brandTeal: '#10B981',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Refined custom scrollbar and subtle transitions without tacky neon */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #334155;
+        }
+
+        body {
+            background-color: #0B0F19;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+
+        .glass-nav {
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid #1E293B;
+        }
+
+        .card-elevated {
+            background-color: #131A2A;
+            border: 1px solid #1E293B;
+            transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .card-elevated:hover {
+            transform: translateY(-4px);
+            border-color: #334155;
+            background-color: #161F32;
+        }
+
+        .code-line-number {
+            user-select: none;
+            color: #475569;
+        }
+
+        /* Subtle grid pattern overlay */
+        .bg-grid-pattern {
+            background-image: linear-gradient(to right, rgba(30, 41, 59, 0.25) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(30, 41, 59, 0.25) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Clean single-ring focus & active state for project filter pills */
+        .filter-pill-btn {
+            outline: none;
+            box-shadow: none;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .filter-pill-btn:focus-visible {
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.65);
+        }
+        .filter-pill-btn.is-active {
+            background-color: #3B82F6;
+            color: #FFFFFF;
+            border-color: #60A5FA;
+        }
+        .filter-pill-btn.is-inactive {
+            background-color: transparent;
+            color: #94A3B8;
+            border-color: transparent;
+        }
+        .filter-pill-btn.is-inactive:hover {
+            color: #FFFFFF;
+            background-color: #131A2A;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-brandBlue/30 selection:text-white">
+
+    <!-- =====================================================================
+         STICKY NAVIGATION BAR
+    ====================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-18 py-3.5">
+                
+                <!-- Brand Logo Mark & Name -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Custom Geometric 'P' inside Code Brackets SVG -->
+                    <svg class="w-10 h-10 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Left Code Bracket '<' -->
+                        <path d="M18 22L8 32L18 42" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M18 22L8 32L18 42" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Right Code Bracket '>' -->
+                        <path d="M46 22L56 32L46 42" stroke="#3B82F6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- Geometric P Outer Blue Frame -->
+                        <path d="M24 14H35C41.6274 14 47 19.3726 47 26C47 32.6274 41.6274 38 35 38H29V48L24 52V14Z" stroke="#3B82F6" stroke-width="4" stroke-linejoin="round"/>
+                        <!-- Geometric P Inner Teal Core -->
+                        <path d="M24 20H34.5C37.8137 20 40.5 22.6863 40.5 26C40.5 29.3137 37.8137 32 34.5 32H29V42" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div class="flex flex-col">
+                        <span class="font-bold tracking-wider text-white text-lg leading-none">PROFFESION</span>
+                        <span class="font-mono text-[10px] tracking-widest text-slate-400 uppercase mt-1">Software &amp; Game Dev</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#services" onclick="showMainPortfolioView()" class="hover:text-white transition-colors">Services</a>
+                    <a href="#projects" onclick="showMainPortfolioView()" class="hover:text-white transition-colors">Projects</a>
+                    <a href="#sandbox" onclick="showMainPortfolioView()" class="hover:text-brandTeal transition-colors flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-brandTeal"></span>
+                        Live Demo
+                    </a>
+                    <a href="#skills" onclick="showMainPortfolioView()" class="hover:text-white transition-colors">Tech Stack</a>
+                    <button onclick="openAiDeveloperPortal()" id="nav-ai-dev-btn" class="px-3 py-1.5 rounded-lg bg-brandBlue/15 hover:bg-brandBlue/25 border border-brandBlue/40 text-brandBlue font-semibold text-xs font-mono transition-all flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span>Developer</span>
+                    </button>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="copyDirectEmail()" title="Copy hjwbwh45@gmail.com" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSlate text-slate-200 text-xs font-mono transition-all">
+                        <svg class="w-3.5 h-3.5 text-brandTeal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                        <span>hjwbwh45@gmail.com</span>
+                    </button>
+                    <a href="#contact" onclick="showMainPortfolioView()" class="hidden lg:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brandBlue hover:bg-blue-600 text-white text-sm font-semibold transition-all shadow-sm">
+                        <span>Hire Me</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </a>
+                    
+                    <!-- Mobile Menu Button -->
+                    <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-lg bg-surface border border-borderSlate text-slate-300 hover:text-white">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface border-b border-borderSlate px-4 pt-2 pb-5 space-y-2">
+            <a href="#services" onclick="showMainPortfolioView()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surfaceHover hover:text-white font-medium">Services</a>
+            <a href="#projects" onclick="showMainPortfolioView()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surfaceHover hover:text-white font-medium">Projects</a>
+            <a href="#sandbox" onclick="showMainPortfolioView()" class="block px-3 py-2.5 rounded-lg text-brandTeal hover:bg-surfaceHover font-medium">Interactive Game Sandbox</a>
+            <a href="#skills" onclick="showMainPortfolioView()" class="block px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surfaceHover hover:text-white font-medium">Tech Stack</a>
+            <button onclick="openAiDeveloperPortal()" class="w-full text-left px-3 py-2.5 rounded-lg bg-brandBlue/15 border border-brandBlue/30 text-brandBlue font-mono text-sm font-semibold">
+                Developer Portal
+            </button>
+            <button onclick="copyDirectEmail()" class="w-full text-left px-3 py-2.5 rounded-lg bg-midnight border border-borderSlate text-slate-300 font-mono text-xs flex items-center justify-between">
+                <span>hjwbwh45@gmail.com</span>
+                <span class="text-brandTeal">Copy Email</span>
+            </button>
+            <a href="#contact" onclick="showMainPortfolioView()" class="block mt-3 text-center px-4 py-3 rounded-lg bg-brandBlue text-white font-semibold">Start a Project</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         DEVELOPER PORTAL VIEW (HIDDEN BY DEFAULT, TOGGLED FROM MENU)
+    ====================================================================== -->
+    <main id="ai-developer-portal" class="hidden pt-28 pb-20 min-h-screen bg-midnight">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Top Portal Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-borderSlate">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandBlue/15 border border-brandBlue/30 text-brandBlue font-mono text-xs mb-2">
+                        <span class="w-2 h-2 rounded-full bg-brandTeal"></span>
+                        <span>Developer Workspace &bull; Project Hub</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl font-bold text-white">Submitted Projects &amp; Direct Email Contact</h1>
+                    <p class="text-sm text-slate-400 mt-1">Review all submitted projects, send a new project brief, or contact directly via <span class="font-mono text-brandTeal">hjwbwh45@gmail.com</span>.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="mailto:hjwbwh45@gmail.com?subject=Project%20Inquiry%20-%20PROFFESION" class="px-4 py-2.5 rounded-xl bg-brandTeal hover:bg-emerald-600 text-midnight font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+                        <span>Email hjwbwh45@gmail.com</span>
+                    </a>
+                    <button onclick="toggleNewProjectDrawer()" class="px-4 py-2.5 rounded-xl bg-brandBlue hover:bg-blue-600 text-white font-bold text-xs sm:text-sm transition-all flex items-center gap-2">
+                        <span>+ Send / Submit Project</span>
+                    </button>
+                    <button onclick="showMainPortfolioView()" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSlate text-slate-200 text-xs sm:text-sm font-medium transition-all">
+                        &larr; Back to Portfolio
+                    </button>
+                </div>
+            </div>
+
+            <!-- Collapsible Submit New Project Form inside Developer Portal -->
+            <div id="ai-submit-drawer" class="hidden mt-6 card-elevated rounded-2xl p-6 border-brandBlue/40">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-lg font-bold text-white">Submit a New Project to Developer Hub</h2>
+                    <button onclick="toggleNewProjectDrawer()" class="text-xs font-mono text-slate-400 hover:text-white">Close [X]</button>
+                </div>
+                <form onsubmit="handlePortalProjectSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1.5">Sender Name *</label>
+                        <input type="text" id="portal-sender-name" required placeholder="e.g. Hamza Khan" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-borderSlate text-white text-sm focus:outline-none focus:border-brandBlue">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1.5">Sender Email *</label>
+                        <input type="email" id="portal-sender-email" required placeholder="client@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-borderSlate text-white text-sm focus:outline-none focus:border-brandBlue">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1.5">Project Title *</label>
+                        <input type="text" id="portal-project-title" required placeholder="e.g. AI NPC Dialogue System" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-borderSlate text-white text-sm focus:outline-none focus:border-brandBlue">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1.5">Category</label>
+                        <select id="portal-project-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-borderSlate text-white text-sm focus:outline-none focus:border-brandBlue">
+                            <option value="Software Dev">Software Dev</option>
+                            <option value="Game Development">Game Development</option>
+                            <option value="Full-Stack Web">Full-Stack Web</option>
+                        </select>
+                    </div>
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label class="block text-[11px] font-mono uppercase text-slate-400 mb-1.5">Project Scope &amp; Requirements *</label>
+                        <input type="text" id="portal-project-desc" required placeholder="Describe features, tech stack, or game mechanics..." class="w-full px-3.5 py-2.5 rounded-xl bg-midnight border border-borderSlate text-white text-sm focus:outline-none focus:border-brandBlue">
+                    </div>
+                    <div class="flex items-end">
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-brandBlue hover:bg-blue-600 text-white font-semibold text-sm transition-colors">
+                            Post Project
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Main Workspace Split: Left All Projects List | Right Private 1-on-1 Chat Thread -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8">
+                
+                <!-- Left Column: All Submitted Projects List -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-mono uppercase tracking-wider text-slate-400">All Projects (<span id="portal-project-count">0</span>)</h3>
+                        <span class="text-[11px] font-mono text-brandTeal">Click any project for Private Chat</span>
+                    </div>
+                    <div id="portal-projects-list" class="space-y-3 max-h-[620px] overflow-y-auto pr-1">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Private 1-on-1 Chat Window with Project Sender -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl bg-surface border border-borderSlate flex flex-col h-[640px] overflow-hidden shadow-xl">
+                        <!-- Chat Header -->
+                        <div class="px-5 py-4 bg-[#0E1422] border-b border-borderSlate flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-3">
+                                <div id="chat-avatar" class="w-10 h-10 rounded-xl bg-brandBlue/20 border border-brandBlue/40 flex items-center justify-center font-mono font-bold text-brandBlue text-sm">
+                                    PR
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h4 id="chat-sender-name" class="font-bold text-white text-sm sm:text-base">Select a Project</h4>
+                                        <span class="px-2 py-0.5 rounded-full bg-brandTeal/15 text-brandTeal border border-brandTeal/30 text-[10px] font-mono">Private Thread</span>
+                                    </div>
+                                    <p id="chat-project-meta" class="text-xs font-mono text-slate-400 mt-0.5">End-to-end private discussion with project sender</p>
+                                </div>
+                            </div>
+                            <button onclick="copyActiveSenderEmail()" class="px-3 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSlate text-[11px] font-mono text-slate-300 transition-colors">
+                                Copy Sender Email
+                            </button>
+                        </div>
+
+                        <!-- Selected Project Brief Summary Strip -->
+                        <div id="chat-project-brief-bar" class="px-5 py-2.5 bg-midnight/80 border-b border-borderSlate text-xs text-slate-300 flex items-center justify-between gap-2">
+                            <span id="chat-brief-text" class="truncate">Project brief summary will appear here.</span>
+                            <span id="chat-brief-tag" class="shrink-0 px-2 py-0.5 rounded bg-surface border border-borderSlate font-mono text-[10px] text-brandBlue"></span>
+                        </div>
+
+                        <!-- Chat Messages Stream -->
+                        <div id="chat-messages-box" class="flex-1 p-5 overflow-y-auto space-y-4 bg-[#0B0F19]/60">
+                            <!-- Messages injected here -->
+                        </div>
+
+                        <!-- Private Chat Input Bar -->
+                        <form onsubmit="sendPrivateChatMessage(event)" class="p-4 bg-[#0E1422] border-t border-borderSlate flex items-center gap-3">
+                            <input type="text" id="private-chat-input" required placeholder="Write a private message to this project sender..." class="flex-1 px-4 py-3 rounded-xl bg-midnight border border-borderSlate text-white text-sm focus:outline-none focus:border-brandBlue transition-colors">
+                            <button type="submit" class="px-5 py-3 rounded-xl bg-brandBlue hover:bg-blue-600 text-white font-semibold text-sm transition-colors flex items-center gap-2 shrink-0">
+                                <span>Send</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         MAIN PORTFOLIO VIEW WRAPPER
+    ====================================================================== -->
+    <div id="main-portfolio-view">
+
+    <!-- =====================================================================
+         HERO SECTION WITH INTERACTIVE NODE CANVAS
+    ====================================================================== -->
+    <section class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 overflow-hidden bg-grid-pattern">
+        <!-- Subtle Interactive Network Canvas Background -->
+        <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-45"></canvas>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Brand Value Proposition -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Experience Pill Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-borderSlate text-xs font-mono text-slate-300">
+                        <span class="w-2 h-2 rounded-full bg-brandTeal"></span>
+                        <span>5+ Years of Engineering Experience</span>
+                        <span class="text-slate-600">|</span>
+                        <span class="text-brandBlue font-semibold">Available for Hire</span>
+                    </div>
+
+                    <!-- Primary Headline -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-white leading-[1.12]">
+                        PROFFESION <br class="hidden sm:inline">
+                        <span class="text-slate-300 font-bold">Software and Game Developer</span>
+                    </h1>
+
+                    <!-- Subheadline -->
+                    <p class="text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed">
+                        Engineering scalable web &amp; desktop software, automation tools, and immersive 2D/3D gaming experiences with clean, production-grade code.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl bg-brandBlue hover:bg-blue-600 text-white font-semibold text-sm sm:text-base transition-all flex items-center gap-2 shadow-sm">
+                            <span>View My Work</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <button onclick="copyDirectEmail()" class="px-5 py-3.5 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSlate text-slate-200 font-mono text-xs sm:text-sm transition-all flex items-center gap-2">
+                            <svg class="w-4 h-4 text-brandTeal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                            <span>Copy Email: hjwbwh45@gmail.com</span>
+                        </button>
+                    </div>
+
+                    <!-- Quick Discipline Tags -->
+                    <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-slate-400">
+                        <span class="flex items-center gap-1.5"><span class="text-brandBlue">01.</span> Full-Stack &amp; Desktop Systems</span>
+                        <span class="flex items-center gap-1.5"><span class="text-brandTeal">02.</span> Unity, Unreal &amp; Godot Engines</span>
+                        <span class="flex items-center gap-1.5"><span class="text-slate-300">03.</span> APIs &amp; Automation</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Code / Architecture Switcher Card -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-[#0E1422] border border-borderSlate shadow-2xl overflow-hidden">
+                        <!-- Window Header -->
+                        <div class="flex items-center justify-between px-4 py-3 bg-surface border-b border-borderSlate">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                                <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                                <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                            </div>
+                            <!-- Interactive Mode Switcher -->
+                            <div class="flex items-center bg-midnight p-1 rounded-lg border border-borderSlate text-xs font-mono">
+                                <button id="code-tab-software" onclick="switchHeroCode('software')" class="px-2.5 py-1 rounded-md bg-brandBlue text-white font-medium transition-colors">
+                                    SystemCore.ts
+                                </button>
+                                <button id="code-tab-game" onclick="switchHeroCode('game')" class="px-2.5 py-1 rounded-md text-slate-400 hover:text-white transition-colors">
+                                    PhysicsController.cs
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Code Display Area -->
+                        <div class="p-5 font-mono text-xs sm:text-[13px] leading-relaxed overflow-x-auto">
+                            <pre id="hero-code-block" class="text-slate-300"></pre>
+                        </div>
+
+                        <!-- Status Footer -->
+                        <div class="px-4 py-2.5 bg-surface border-t border-borderSlate flex items-center justify-between text-[11px] font-mono text-slate-400">
+                            <span id="hero-code-status" class="flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-brandTeal"></span>
+                                Build: Passing (0 warnings)
+                            </span>
+                            <span id="hero-code-lang">TypeScript / Node</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         STATS & HIGHLIGHTS STRIP
+    ====================================================================== -->
+    <section class="border-y border-borderSlate bg-surface/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+                <div class="p-4 rounded-xl bg-midnight/60 border border-borderSlate/80">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">5+ Years</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Production Engineering Experience</div>
+                </div>
+                <div class="p-4 rounded-xl bg-midnight/60 border border-borderSlate/80">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-brandBlue">40+ Projects</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Apps, Tools &amp; Games Delivered</div>
+                </div>
+                <div class="p-4 rounded-xl bg-midnight/60 border border-borderSlate/80">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-brandTeal">Dual-Core</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Full-Stack &amp; Game Engine Mastery</div>
+                </div>
+                <div class="p-4 rounded-xl bg-midnight/60 border border-borderSlate/80">
+                    <div class="text-2xl sm:text-3xl font-extrabold text-white">100% Clean</div>
+                    <div class="text-xs sm:text-sm text-slate-400 mt-1">Modular &amp; Documented Codebase</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         DUAL-DISCIPLINE SERVICES SECTION
+    ====================================================================== -->
+    <section id="services" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <span class="font-mono text-xs uppercase tracking-widest text-brandBlue font-semibold">Core Capabilities</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Two Engineering Disciplines. One Standard of Quality.</h2>
+                <p class="text-slate-400 mt-3 text-base leading-relaxed">
+                    Whether architecting enterprise backend services or fine-tuning 60 FPS gameplay loops, every solution is engineered for maintainability, speed, and reliability.
+                </p>
+            </div>
+
+            <!-- Mobile/Tablet Interactive Discipline Filter (Visible on all screens for quick focus) -->
+            <div class="mt-8 inline-flex p-1 rounded-xl bg-surface border border-borderSlate">
+                <button onclick="highlightDiscipline('both')" id="srv-btn-both" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-brandBlue text-white transition-all">
+                    All Capabilities
+                </button>
+                <button onclick="highlightDiscipline('software')" id="srv-btn-software" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all">
+                    Software Engineering
+                </button>
+                <button onclick="highlightDiscipline('game')" id="srv-btn-game" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white transition-all">
+                    Game Development
+                </button>
+            </div>
+
+            <!-- 2-Column Split Cards -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+                
+                <!-- Software Development Column -->
+                <div id="service-card-software" class="card-elevated rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-opacity duration-300">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-brandBlue/10 border border-brandBlue/30 flex items-center justify-center text-brandBlue">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                            </div>
+                            <span class="font-mono text-xs px-3 py-1 rounded-full bg-brandBlue/10 text-brandBlue border border-brandBlue/20">Software Dev</span>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-white mt-6">Software &amp; Application Engineering</h3>
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                            End-to-end software development built to streamline business operations, automate workflows, and scale effortlessly under load.
+                        </p>
+
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brandBlue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white">Custom Web &amp; Desktop Applications</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Full-stack SaaS platforms, Electron/C# desktop tools, and responsive client portals.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brandBlue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white">REST / GraphQL APIs &amp; Third-Party Integrations</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Secure authentication, payment gateways, webhooks, and microservice architecture.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brandBlue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white">Task Automation &amp; Python Scripting</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Data pipelines, web scraping engines, CLI utilities, and automated reporting bots.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brandBlue shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white">Database Architecture &amp; Optimization</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">PostgreSQL, MongoDB, Redis caching, schema design, and query tuning.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-borderSlate flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">React • Node.js • Python • C# • SQL</span>
+                        <a href="#contact" onclick="prefillInquiry('Software Development')" class="text-sm font-semibold text-brandBlue hover:text-blue-400 flex items-center gap-1">
+                            Request Quote <span>&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Game Development Column -->
+                <div id="service-card-game" class="card-elevated rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-opacity duration-300">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-xl bg-brandTeal/10 border border-brandTeal/30 flex items-center justify-center text-brandTeal">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <span class="font-mono text-xs px-3 py-1 rounded-full bg-brandTeal/10 text-brandTeal border border-brandTeal/20">Game Dev</span>
+                        </div>
+
+                        <h3 class="text-2xl font-bold text-white mt-6">Game Development &amp; Interactive Systems</h3>
+                        <p class="text-slate-400 text-sm mt-2 leading-relaxed">
+                            From rapid playable prototypes to full commercial releases across PC, Mobile, and WebGL with responsive controls and solid architecture.
+                        </p>
+
+                        <ul class="mt-6 space-y-4">
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brandTeal shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white">2D &amp; 3D Full Game Development</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Complete production in Unity (C#), Unreal Engine (C++/Blueprints), and Godot.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brandTeal shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white">Gameplay Mechanics, Physics &amp; AI Systems</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">State machines, pathfinding, custom character controllers, combat, and inventory logic.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brandTeal shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white">Custom Editor Tools &amp; Engine Plugins</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Level builders, procedural generation pipelines, and custom inspector workflows.</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <svg class="w-5 h-5 text-brandTeal shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                                <div>
+                                    <h4 class="text-sm font-semibold text-white">Cross-Platform Profiling &amp; Optimization</h4>
+                                    <p class="text-xs text-slate-400 mt-0.5">Draw-call batching, memory pooling, and frame-rate stabilization for PC, iOS, Android &amp; Web.</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="mt-8 pt-5 border-t border-borderSlate flex items-center justify-between">
+                        <span class="text-xs font-mono text-slate-400">Unity • Unreal • Godot • C# • C++</span>
+                        <a href="#contact" onclick="prefillInquiry('Game Development')" class="text-sm font-semibold text-brandTeal hover:text-emerald-400 flex items-center gap-1">
+                            Discuss Game <span>&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PORTFOLIO / PROJECTS SHOWCASE
+    ====================================================================== -->
+    <section id="projects" class="py-20 lg:py-28 bg-surface/35 border-y border-borderSlate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-widest text-brandTeal font-semibold">Selected Work</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Featured Projects &amp; Case Studies</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+                        A curated selection of commercial software architectures and shipped game systems. Click any project to inspect technical details.
+                    </p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-midnight border border-borderSlate self-start shrink-0" role="tablist" aria-label="Filter projects">
+                    <button type="button" data-filter="all" onclick="filterProjects('all')" id="filter-all" class="filter-pill-btn is-active px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors">
+                        All (6)
+                    </button>
+                    <button type="button" data-filter="software" onclick="filterProjects('software')" id="filter-software" class="filter-pill-btn is-inactive px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors">
+                        Software &amp; Web (3)
+                    </button>
+                    <button type="button" data-filter="game" onclick="filterProjects('game')" id="filter-game" class="filter-pill-btn is-inactive px-4 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors">
+                        Game Dev (3)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Projects Grid (Populated via JS for clean modal data binding) -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-12">
+                <!-- Cards injected dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         INTERACTIVE PLAYABLE GAME ENGINE SANDBOX DEMO
+    ====================================================================== -->
+    <section id="sandbox" class="py-20 lg:py-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brandTeal/10 border border-brandTeal/30 text-brandTeal font-mono text-xs mb-3">
+                        <span class="w-2 h-2 rounded-full bg-brandTeal"></span>
+                        Interactive Engine Preview
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Playable Physics &amp; Collision Sandbox</h2>
+                    <p class="text-slate-400 mt-2 max-w-2xl text-sm sm:text-base">
+                        Test real-time 60 FPS rigid-body deflection, projectile spawning, and spatial collision detection written in pure HTML5 Canvas &amp; JS.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button id="sandbox-start-btn" onclick="toggleSandboxGame()" class="px-5 py-2.5 rounded-xl bg-brandTeal hover:bg-emerald-600 text-midnight font-bold text-sm transition-all shadow-sm">
+                        Start Arcade Demo
+                    </button>
+                    <button onclick="resetSandboxGame()" class="px-4 py-2.5 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSlate text-slate-300 font-medium text-sm transition-all">
+                        Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Interactive Game Container -->
+            <div class="rounded-2xl bg-[#0D1322] border border-borderSlate overflow-hidden shadow-2xl">
+                <!-- Telemetry HUD Bar -->
+                <div class="px-5 py-3 bg-surface border-b border-borderSlate flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+                    <div class="flex items-center gap-6">
+                        <span class="text-slate-400">SCORE: <strong id="hud-score" class="text-white text-sm">0</strong></span>
+                        <span class="text-slate-400">HIGH: <strong id="hud-high" class="text-brandTeal text-sm">0</strong></span>
+                        <span class="text-slate-400 hidden sm:inline">NODES LEFT: <strong id="hud-nodes" class="text-brandBlue text-sm">24</strong></span>
+                    </div>
+                    <div class="flex items-center gap-4 text-slate-400">
+                        <span id="hud-fps">FPS: 60</span>
+                        <span class="hidden md:inline text-slate-500">|</span>
+                        <span class="hidden md:inline">Move mouse / drag touch to control deflector</span>
+                    </div>
+                </div>
+
+                <!-- Responsive Canvas Wrapper -->
+                <div id="sandbox-wrapper" class="relative w-full h-[360px] sm:h-[420px] bg-[#090D16] cursor-crosshair select-none">
+                    <canvas id="game-sandbox-canvas" class="block w-full h-full"></canvas>
+                    
+                    <!-- Overlay Prompt when Idle -->
+                    <div id="sandbox-overlay" class="absolute inset-0 bg-midnight/75 backdrop-blur-[2px] flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-14 h-14 rounded-2xl bg-brandBlue/15 border border-brandBlue/40 flex items-center justify-center text-brandBlue mb-4">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Core Breaker — Physics Micro-Game</h3>
+                        <p class="text-sm text-slate-400 max-w-md mt-2">
+                            Control the kinetic paddle with your mouse, arrow keys, or touch drag to clear the data nodes.
+                        </p>
+                        <button onclick="toggleSandboxGame()" class="mt-5 px-6 py-3 rounded-xl bg-brandBlue hover:bg-blue-600 text-white font-semibold text-sm transition-all">
+                            Launch Interactive Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         TECHNICAL ARSENAL / SKILLS MATRIX
+    ====================================================================== -->
+    <section id="skills" class="py-20 lg:py-28 bg-surface/35 border-y border-borderSlate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl">
+                <span class="font-mono text-xs uppercase tracking-widest text-brandBlue font-semibold">Technical Arsenal</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Languages, Engines &amp; Infrastructure</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Production-tested tools selected for performance, type safety, and cross-platform scalability.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                
+                <!-- Category 1: Programming Languages -->
+                <div class="card-elevated rounded-2xl p-6">
+                    <div class="flex items-center gap-3 pb-4 border-b border-borderSlate">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brandBlue"></span>
+                        <h3 class="font-bold text-white text-lg">Core Languages</h3>
+                    </div>
+                    <div class="mt-5 space-y-4">
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-white font-semibold">C# (.NET / Unity)</span>
+                                <span class="text-slate-400">5+ yrs</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-midnight overflow-hidden">
+                                <div class="h-full bg-brandBlue rounded-full" style="width: 96%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-white font-semibold">JavaScript / TypeScript</span>
+                                <span class="text-slate-400">5+ yrs</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-midnight overflow-hidden">
+                                <div class="h-full bg-brandBlue rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-white font-semibold">Python (Automation &amp; APIs)</span>
+                                <span class="text-slate-400">4+ yrs</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-midnight overflow-hidden">
+                                <div class="h-full bg-brandBlue rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-white font-semibold">C++ (Unreal &amp; Native)</span>
+                                <span class="text-slate-400">4+ yrs</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-midnight overflow-hidden">
+                                <div class="h-full bg-brandBlue rounded-full" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-white font-semibold">SQL (PostgreSQL / MySQL)</span>
+                                <span class="text-slate-400">5+ yrs</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full bg-midnight overflow-hidden">
+                                <div class="h-full bg-brandBlue rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: Game Engines & Graphics -->
+                <div class="card-elevated rounded-2xl p-6">
+                    <div class="flex items-center gap-3 pb-4 border-b border-borderSlate">
+                        <span class="w-2.5 h-2.5 rounded-full bg-brandTeal"></span>
+                        <h3 class="font-bold text-white text-lg">Game Engines &amp; Graphics</h3>
+                    </div>
+                    <div class="mt-5 flex flex-wrap gap-2.5">
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">Unity 2D / 3D</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">Unreal Engine 5</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">Godot 4</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">WebGL / Three.js</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">HLSL / Shader Graph</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">Photon / Netcode</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">Custom Editor Tools</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">Spine &amp; Animator</span>
+                    </div>
+                    <div class="mt-6 p-4 rounded-xl bg-midnight/80 border border-borderSlate/80 text-xs text-slate-400 leading-relaxed">
+                        <strong class="text-brandTeal block mb-1">Performance Focus:</strong>
+                        Experienced with frame-budget profiling, object pooling, addressables, and multi-platform builds (Steam, Android, iOS, Web).
+                    </div>
+                </div>
+
+                <!-- Category 3: Software, Web & Cloud -->
+                <div class="card-elevated rounded-2xl p-6">
+                    <div class="flex items-center gap-3 pb-4 border-b border-borderSlate">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                        <h3 class="font-bold text-white text-lg">Software &amp; Cloud Stack</h3>
+                    </div>
+                    <div class="mt-5 flex flex-wrap gap-2.5">
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">React / Next.js</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">Node.js / Express</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">FastAPI / Django</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">.NET Core / WPF</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">REST &amp; GraphQL</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">Docker &amp; CI/CD</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">Git / GitHub Actions</span>
+                        <span class="px-3 py-2 rounded-lg bg-midnight border border-borderSlate text-xs font-mono text-slate-200">AWS / Linux VPS</span>
+                    </div>
+                    <div class="mt-6 p-4 rounded-xl bg-midnight/80 border border-borderSlate/80 text-xs text-slate-400 leading-relaxed">
+                        <strong class="text-brandBlue block mb-1">Engineering Standards:</strong>
+                        SOLID architecture, automated unit testing, clean API documentation, and version-controlled delivery milestones.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4-STEP WORK PROCESS
+    ====================================================================== -->
+    <section id="process" class="py-20 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="font-mono text-xs uppercase tracking-widest text-brandTeal font-semibold">How We Work</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Predictable Delivery Workflow</h2>
+                <p class="text-slate-400 mt-3 text-sm sm:text-base">
+                    Clear milestones and transparent communication from initial concept to final deployment.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-12">
+                <div class="card-elevated rounded-2xl p-6 relative">
+                    <span class="font-mono text-xs font-bold text-brandBlue">STEP 01</span>
+                    <h3 class="text-lg font-bold text-white mt-2">Discovery &amp; Scope</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                        Define core requirements, target platforms, technical constraints, and exact deliverable milestones.
+                    </p>
+                </div>
+                <div class="card-elevated rounded-2xl p-6 relative">
+                    <span class="font-mono text-xs font-bold text-brandBlue">STEP 02</span>
+                    <h3 class="text-lg font-bold text-white mt-2">Architecture &amp; Prototype</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                        Design system schemas, API contracts, or a playable core gameplay loop to validate mechanics early.
+                    </p>
+                </div>
+                <div class="card-elevated rounded-2xl p-6 relative">
+                    <span class="font-mono text-xs font-bold text-brandTeal">STEP 03</span>
+                    <h3 class="text-lg font-bold text-white mt-2">Clean Development</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                        Iterative sprints with well-commented, modular code and regular progress builds for your review.
+                    </p>
+                </div>
+                <div class="card-elevated rounded-2xl p-6 relative">
+                    <span class="font-mono text-xs font-bold text-brandTeal">STEP 04</span>
+                    <h3 class="text-lg font-bold text-white mt-2">QA, Optimization &amp; Launch</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                        Rigorous bug testing, performance profiling, source code handoff, and post-launch support.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACT & PROJECT INQUIRY SECTION
+    ====================================================================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-surface/40 border-t border-borderSlate">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left Info Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="font-mono text-xs uppercase tracking-widest text-brandBlue font-semibold">Start a Conversation</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Ready to Build Your Software or Game?</h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Have a project specification, an existing codebase needing optimization, or a game concept ready for prototyping? Send over the details and receive a clear technical roadmap.
+                    </p>
+
+                    <!-- Direct Contact / Fiverr Quick Cards -->
+                    <div class="space-y-4 pt-2">
+                        <div class="p-4 rounded-xl bg-midnight border border-borderSlate flex items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs font-mono text-slate-400">DIRECT EMAIL</div>
+                                <div id="contact-email-text" class="text-sm font-semibold text-white mt-0.5">hjwbwh45@gmail.com</div>
+                            </div>
+                            <button onclick="copyDirectEmail()" class="px-3.5 py-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSlate text-xs font-mono text-slate-200 transition-colors flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-brandTeal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span>Copy Email</span>
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-midnight border border-borderSlate flex items-center justify-between gap-4">
+                            <div>
+                                <div class="text-xs font-mono text-brandTeal">FIVERR FREELANCE PROFILE</div>
+                                <div class="text-sm font-semibold text-white mt-0.5">PROFFESION — Software and Game Developer</div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-brandTeal/10 text-brandTeal text-xs font-mono border border-brandTeal/25">
+                                5+ Yrs Exp
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Inquiry & Brief Generator Form -->
+                <div class="lg:col-span-7">
+                    <div class="card-elevated rounded-2xl p-6 sm:p-8 space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-borderSlate">
+                            <div>
+                                <span class="text-xs font-mono uppercase tracking-wider text-brandTeal">Direct Contact</span>
+                                <h3 class="text-2xl font-bold text-white mt-1">Email hjwbwh45@gmail.com</h3>
+                                <p class="text-sm text-slate-400 mt-1">
+                                    No forms needed—send your project specs, game build links, or timeline directly to my inbox.
+                                </p>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-brandBlue/15 border border-brandBlue/30 text-brandBlue font-mono text-xs self-start">
+                                Fast Reply
+                            </span>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a href="mailto:hjwbwh45@gmail.com?subject=Project%20Inquiry%20-%20PROFFESION" class="px-6 py-3.5 rounded-xl bg-brandBlue hover:bg-blue-600 text-white font-semibold text-sm transition-all shadow-sm flex items-center gap-2">
+                                <span>Open Email Client</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            </a>
+                            <button type="button" onclick="copyDirectEmail()" class="px-5 py-3.5 rounded-xl bg-midnight hover:bg-surfaceHover border border-borderSlate text-slate-200 text-sm font-mono transition-colors flex items-center gap-2">
+                                <svg class="w-4 h-4 text-brandTeal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span>Copy hjwbwh45@gmail.com</span>
+                            </button>
+                            <button type="button" onclick="generateFiverrBrief()" class="px-4 py-3.5 rounded-xl bg-surface hover:bg-surfaceHover border border-borderSlate text-slate-300 text-xs font-mono transition-colors">
+                                Copy Fiverr Brief Template
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-midnight border border-borderSlate text-xs font-mono text-slate-400 space-y-1">
+                            <div class="text-slate-200 font-semibold">Include in your email:</div>
+                            <div>&bull; Software or Game scope (Web, Desktop, API, Unity/Unreal/Godot)</div>
+                            <div>&bull; Target platform, deadline, and budget range</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    </div> <!-- END #main-portfolio-view -->
+
+    <!-- =====================================================================
+         FOOTER
+    ====================================================================== -->
+    <footer class="bg-midnight border-t border-borderSlate py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18 22L8 32L18 42" stroke="#3B82F6" stroke-opacity="0.4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M46 22L56 32L46 42" stroke="#3B82F6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M24 14H35C41.6274 14 47 19.3726 47 26C47 32.6274 41.6274 38 35 38H29V48L24 52V14Z" stroke="#3B82F6" stroke-width="4.5" stroke-linejoin="round"/>
+                    <path d="M24 20H34.5C37.8137 20 40.5 22.6863 40.5 26C40.5 29.3137 37.8137 32 34.5 32H29V42" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="font-bold tracking-wider text-white text-sm">PROFFESION</span>
+                <span class="text-slate-600">|</span>
+                <button onclick="copyDirectEmail()" class="text-xs font-mono text-slate-400 hover:text-brandTeal transition-colors">
+                    hjwbwh45@gmail.com
+                </button>
+            </div>
+            <p class="text-xs text-slate-500 font-mono">
+                &copy; <span id="current-year"></span> PROFFESION. Engineered with clean code.
+            </p>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         PROJECT INSPECTION MODAL
+    ====================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-midnight/85 backdrop-blur-sm">
+        <div class="bg-surface border border-borderSlate rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="px-6 py-4 border-b border-borderSlate flex items-center justify-between sticky top-0 bg-surface z-10">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-badge" class="px-2.5 py-0.5 rounded-full text-xs font-mono"></span>
+                    <span id="modal-year" class="text-xs font-mono text-slate-400"></span>
+                </div>
+                <button onclick="closeProjectModal()" aria-label="Close Modal" class="p-2 rounded-lg bg-midnight text-slate-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h3 id="modal-title" class="text-2xl font-bold text-white"></h3>
+                    <p id="modal-subtitle" class="text-sm text-slate-400 mt-1"></p>
+                </div>
+
+                <!-- Screenshot Preview Container (Shown if project has an image) -->
+                <div id="modal-screenshot-wrap" class="hidden rounded-xl overflow-hidden border border-borderSlate bg-midnight">
+                    <img id="modal-screenshot" src="" alt="Project Screenshot" class="w-full h-auto max-h-72 object-cover">
+                </div>
+
+                <!-- Visual Architecture Header Banner -->
+                <div id="modal-visual" class="rounded-xl p-5 bg-midnight border border-borderSlate font-mono text-xs text-slate-300"></div>
+
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Overview &amp; Problem Solved</h4>
+                    <p id="modal-description" class="text-sm text-slate-300 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Key Technical Highlights</h4>
+                    <ul id="modal-features" class="space-y-2 text-sm text-slate-300"></ul>
+                </div>
+
+                <div class="pt-4 border-t border-borderSlate flex flex-wrap items-center justify-between gap-4">
+                    <div id="modal-tags" class="flex flex-wrap gap-2"></div>
+                    <a href="#contact" onclick="closeProjectModal()" class="px-5 py-2.5 rounded-xl bg-brandBlue hover:bg-blue-600 text-white text-xs font-semibold transition-colors">
+                        Build Something Similar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION BANNER
+    ====================================================================== -->
+    <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface border border-brandTeal/50 text-white text-xs font-mono shadow-xl">
+        <span class="w-2 h-2 rounded-full bg-brandTeal"></span>
+        <span id="toast-message">Action completed</span>
+    </div>
+
+    <script>
+         DEDICATED PRIVATE CHAT DRAWER / MODAL (ALWAYS OPENS RELIABLY)
+    ====================================================================== -->
+    <div id="private-chat-modal" class="fixed inset-0 z-[9999] hidden items-center justify-end bg-midnight/80 backdrop-blur-sm">
+        <div id="private-chat-panel" class="w-full max-w-xl h-full sm:h-[94vh] sm:m-4 sm:rounded-2xl bg-surface border border-borderSlate shadow-2xl flex flex-col overflow-hidden">
+            <!-- Header -->
+            <div class="px-5 py-4 bg-[#0E1422] border-b border-borderSlate flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="drawer-chat-avatar" class="w-10 h-10 rounded-xl bg-brandTeal/20 border border-brandTeal/40 flex items-center justify-center font-mono font-bold text-brandTeal text-sm shrink-0">
+                        MV
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2">
+                            <h3 id="drawer-chat-sender" class="font-bold text-white text-sm truncate">Private Chat</h3>
+                            <span class="px-2 py-0.5 rounded-full bg-brandTeal/15 text-brandTeal border border-brandTeal/30 text-[10px] font-mono shrink-0">1-on-1</span>
+                        </div>
+                        <p id="drawer-chat-project" class="text-xs font-mono text-slate-400 truncate">Select a project thread</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="copyActiveSenderEmail()" title="Copy Sender Email" class="px-2.5 py-1.5 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSlate text-[11px] font-mono text-slate-300">
+                        Email
+                    </button>
+                    <button onclick="minimizePrivateChatDrawer()" title="Minimize" class="p-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSlate text-slate-300 hover:text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4"/></svg>
+                    </button>
+                    <button onclick="closePrivateChatDrawer()" title="Close" class="p-2 rounded-lg bg-surface hover:bg-surfaceHover border border-borderSlate text-slate-300 hover:text-white">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thread Switcher Strip -->
+            <div class="px-4 py-2.5 bg-midnight border-b border-borderSlate flex items-center gap-2 overflow-x-auto" id="drawer-thread-tabs"></div>
+
+            <!-- Add Real Contact / Client Bar -->
+            <div id="add-real-contact-bar" class="px-4 py-2.5 bg-[#0E1422] border-b border-borderSlate">
+                <form onsubmit="addRealChatContact(event)" class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                    <input type="text" id="real-contact-name" required placeholder="Real person name" class="flex-1 min-w-[120px] px-2.5 py-1.5 rounded-lg bg-midnight border border-borderSlate text-white text-xs focus:outline-none focus:border-brandTeal">
+                    <input type="email" id="real-contact-email" required placeholder="real@email.com" class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-lg bg-midnight border border-borderSlate text-white text-xs focus:outline-none focus:border-brandTeal">
+                    <input type="text" id="real-contact-project" placeholder="Project (optional)" class="flex-1 min-w-[120px] px-2.5 py-1.5 rounded-lg bg-midnight border border-borderSlate text-white text-xs focus:outline-none focus:border-brandTeal">
+                    <button type="submit" class="px-3 py-1.5 rounded-lg bg-brandBlue hover:bg-blue-600 text-white text-xs font-mono font-semibold shrink-0">
+                        + Add Person
+                    </button>
+                </form>
+            </div>
+
+            <!-- Messages Stream -->
+            <div id="drawer-chat-messages" class="flex-1 p-5 overflow-y-auto space-y-4 bg-[#0B0F19]/75"></div>
+        // In-memory private chat threads keyed by project/contact ID + localStorage persistence
+        const CHAT_STORAGE_KEY = 'proffesion_real_chats_v2';
+        const UNREAD_STORAGE_KEY = 'proffesion_real_unread_v2';
+        const CONTACTS_STORAGE_KEY = 'proffesion_real_contacts_v2';
+
+        const defaultChatThreads = {};
+
+        function loadRealContacts() {
+            try {
+                const raw = localStorage.getItem(CONTACTS_STORAGE_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveRealContacts(contacts) {
+            try {
+                localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(contacts));
+            } catch (_) {}
+        }
+
+        function loadChatThreads() {
+            try {
+                const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+                if (!raw) return {};
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return {};
+                return parsed;
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function saveChatThreads() {
+            try {
+                localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(privateChatThreads));
+            } catch (_) {}
+        }
+
+        let unreadCounts = (() => {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(UNREAD_STORAGE_KEY));
+                if (!parsed || typeof parsed !== 'object') return {};
+                return parsed;
+            } catch (_) {
+                return {};
+            }
+        })();
+
+        function saveUnreadCounts() {
+            try {
+                localStorage.setItem(UNREAD_STORAGE_KEY, JSON.stringify(unreadCounts));
+            } catch (_) {}
+        }
+
+        const privateChatThreads = loadChatThreads();
+        const projectsData = [
+            {
+                id: 'rockstar-archives',
+                category: 'software',
+                title: 'Rockstar Archives — Interactive Studio Documentary',
+                subtitle: 'Editorial Web Platform & Timeline Archive',
+                metric: '60 FPS Web UI',
+                year: '2025',
+                image: 'image_3c3540.png',
+                senderName: 'Archive Studio Client',
+                senderEmail: 'hjwbwh45@gmail.com',
+                summary: 'Dark editorial documentary web experience featuring Home, History, Games, Founders, Timeline, Chapters, and Sources navigation with studio milestones.',
+                architecture: '[Editorial UI] -> [Timeline & Chapter Index] -> [Responsive Media Cards] -> [Fast Static Delivery]',
+                features: [
+                    'Multi-section navigation covering studio history, flagship franchises, and founders.',
+                    'High-contrast dark surface hierarchy tailored for long-form reading.',
+                    'Responsive stat cards and featured documentary spotlight blocks.'
+                ],
+                tags: ['Web UI', 'Editorial', 'Interactive', 'Responsive']
+            },
+            {
+                id: 'apex-motorsport-raceway',
+                category: 'game',
+                title: 'Apex Motorsport: Sierra Raceway',
+                subtitle: '3D Circuit Racing & Live Telemetry HUD',
+                metric: '60 FPS 3D',
+                year: '2025',
+                image: 'image_3c353b.png',
+                senderName: 'Motorsport Game Brief',
+                senderEmail: 'hjwbwh45@gmail.com',
+                summary: 'Desert circuit racing build with chase-camera vehicle physics, AI pack overtakes, track mini-map, lap timer, and speed/gear telemetry.',
+                architecture: '[Vehicle Physics] -> [AI Track Splines] -> [Minimap & Lap Timer] -> [Telemetry HUD]',
+                features: [
+                    'Real-time position (POS), lap counter, best lap, and KMH speed gauge.',
+                    'Custom circuit mini-map with cornering apex cues and track boundaries.',
+                    'Lighting, shadow projection, and desert canyon environment optimization.'
+                ],
+                tags: ['3D Racing', 'Physics', 'Telemetry HUD', 'Game Dev']
+            },
+            {
+                id: 'nexus-ops',
+                category: 'software',
+                title: 'NexusOps — Cloud Deployment & Telemetry Dashboard',
+                subtitle: 'Full-Stack SaaS Control Plane',
+                metric: '99.98% Uptime',
+                year: '2025',
+                senderName: 'Ops Engineering Team',
+                senderEmail: 'hjwbwh45@gmail.com',
+                summary: 'Real-time infrastructure monitoring, log streaming, and automated rollback pipelines for multi-region Node.js and Docker services.',
+                architecture: '[React Client] -> [WebSocket Gateway] -> [Redis Pub/Sub] -> [PostgreSQL Timeseries]',
+                features: [
+                    'Sub-second log filtering across 120+ containerized worker nodes.',
+                    'Role-based access control, audit trails, and Slack/webhook alert routing.',
+                    'Zero-downtime deployment triggers with automated health-check rollbacks.'
+                ],
+                tags: ['TypeScript', 'Node.js', 'PostgreSQL', 'Docker']
+            },
+            {
+                id: 'aether-vanguard',
+                category: 'game',
+                title: 'Aether Vanguard — Action Roguelite Systems',
+                subtitle: 'Unity C# Combat, AI & Save Architecture',
+                metric: '60 FPS Mobile/PC',
+                year: '2024',
+                senderName: 'Indie Studio Lead',
+                senderEmail: 'hjwbwh45@gmail.com',
+                summary: 'Modular combat framework featuring hitbox buffering, boss phase state machines, object-pooled projectiles, and encrypted cloud saves.',
+                architecture: '[Input Buffer] -> [FSM Boss AI] -> [Object Pooler] -> [ScriptableObject Stats]',
+                features: [
+                    'Data-driven weapon and relic balancing via ScriptableObjects.',
+                    'Zero-GC-spike projectile and VFX pooling for low-end devices.',
+                    'Deterministic replay hooks and telemetry event batching.'
+                ],
+                tags: ['Unity', 'C#', 'Game AI', 'Optimization']
+            },
+            {
+                id: 'scrape-forge',
+                category: 'software',
+                title: 'ScrapeForge — Distributed Automation Engine',
+                subtitle: 'Python ETL Pipeline & Headless Worker Queue',
+                metric: '1.2M rows/hr',
+                year: '2024',
+                senderName: 'Data Product Owner',
+                senderEmail: 'hjwbwh45@gmail.com',
+                summary: 'Fault-tolerant data collection and normalization service with proxy rotation, schema validation, and automated warehouse exports.',
+                architecture: '[Scheduler] -> [Async Workers] -> [Retry & Proxy Pool] -> [Parquet / SQL Sink]',
+                features: [
+                    'Automatic rate-limit backoff and dead-letter queue recovery.',
+                    'CLI + REST trigger interface for scheduled or on-demand jobs.',
+                    'Reduced manual analyst data prep from 14 hours/week to 12 minutes.'
+                ],
+                tags: ['Python', 'FastAPI', 'Automation', 'ETL']
+            },
+            {
+                id: 'terrain-architect',
+                category: 'game',
+                title: 'TerrainArchitect — Custom Level Editor Tools',
+                subtitle: 'Unreal / Unity Procedural World Pipeline',
+                metric: '3.4x Faster Build',
+                year: '2024',
+                senderName: 'Level Design Director',
+                senderEmail: 'hjwbwh45@gmail.com',
+                summary: 'Editor extension suite for spline-based road generation, foliage scatter rules, collision baking, and one-click lighting presets.',
+                architecture: '[Spline Input] -> [Mesh Extruder] -> [Biome Scatter] -> [Lightmap Baker]',
+                features: [
+                    'Non-destructive spline roads with automatic banking and guardrails.',
+                    'Validation linter catching missing colliders and oversized textures before CI.',
+                    'Adopted by an 8-person level design team across three zones.'
+                ],
+                tags: ['Editor Tools', 'C++', 'Procedural', 'Pipeline']
+            }
+        ];
+
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            const filtered = filter === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(project => {
+                const isSoftware = project.category === 'software';
+                const badgeClass = isSoftware
+                    ? 'bg-brandBlue/10 text-brandBlue border-brandBlue/25'
+                    : 'bg-brandTeal/10 text-brandTeal border-brandTeal/25';
+                const badgeLabel = isSoftware ? 'Software & Web' : 'Game Dev';
+
+                const imagePreviewHtml = project.image ? `
+                    <div class="relative w-full h-44 mb-4 rounded-xl overflow-hidden border border-borderSlate bg-midnight">
+                        <img src="${project.image}" alt="${project.title}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                        <span class="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-midnight/85 backdrop-blur-sm border border-borderSlate text-[10px] font-mono text-white">
+                            Live Build Preview
+                        </span>
+                    </div>
+                ` : '';
+
+                const mailSubject = encodeURIComponent(`Project Inquiry: ${project.title}`);
+                const mailHref = `mailto:hjwbwh45@gmail.com?subject=${mailSubject}`;
+
+                return `
+                    <article class="card-elevated rounded-2xl p-6 flex flex-col justify-between group">
+                        <div>
+                            ${imagePreviewHtml}
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-mono border ${badgeClass}">
+                                    ${badgeLabel}
+                                </span>
+                                <span class="text-xs font-mono text-slate-400">${project.metric}</span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-white mt-4 group-hover:text-brandBlue transition-colors">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs font-mono text-slate-400 mt-1">${project.subtitle}</p>
+
+                            <p class="text-sm text-slate-300 mt-4 leading-relaxed">
+                                ${project.summary}
+                            </p>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-borderSlate">
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                ${project.tags.map(tag => `<span class="px-2 py-0.5 rounded bg-midnight text-[11px] font-mono text-slate-400 border border-borderSlate/70">${tag}</span>`).join('')}
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button type="button" onclick="openProjectModal('${project.id}')" class="py-2.5 px-3 rounded-xl bg-midnight hover:bg-surfaceHover border border-borderSlate text-xs font-semibold text-white flex items-center justify-center gap-1.5 transition-colors">
+                                    <span>Details</span>
+                                </button>
+                                <a href="${mailHref}" class="py-2.5 px-3 rounded-xl bg-brandBlue/15 hover:bg-brandBlue/25 border border-brandBlue/35 text-xs font-semibold text-brandBlue flex items-center justify-center gap-1.5 transition-colors">
+                                    <span>Email Me</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filterProjects(filter = 'all') {
+            ['all', 'software', 'game'].forEach(key => {
+                const btn = document.getElementById(`filter-${key}`);
+                if (!btn) return;
+                const active = key === filter;
+                btn.classList.toggle('is-active', active);
+                btn.classList.toggle('is-inactive', !active);
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            renderProjects(filter);
+        }
+
+        // In-memory private chat threads keyed by project ID + localStorage persistence
+        const CHAT_STORAGE_KEY = 'proffesion_private_chats_v1';
+        const UNREAD_STORAGE_KEY = 'proffesion_private_unread_v1';
+
+        const defaultChatThreads = {
+            'rockstar-archives': [
+                { from: 'sender', text: 'Hi PROFFESION! I sent over the Rockstar Archives interactive documentary specs. Can we add timeline filters and chapter cards?', time: '10:14 AM' },
+                { from: 'dev', text: 'Hey Marcus! Yes, I built the dark editorial UI with Home, History, Games, Founders, Timeline, and Chapters ready to explore.', time: '10:18 AM' }
+            ],
+            'apex-motorsport-raceway': [
+                { from: 'sender', text: 'Hello! Checking in on the Sierra Raceway 3D build—how is the lap timer and corner mini-map telemetry performing?', time: '02:30 PM' },
+                { from: 'dev', text: 'Hi Tariq! The raycast vehicle physics and live telemetry HUD (POS, Lap, Best Time, KMH, and track mini-map) are locked at 60 FPS.', time: '02:35 PM' }
+            ],
+            'nexus-ops': [
+                { from: 'sender', text: 'We need webhook retry queues added to the NexusOps dashboard.', time: 'Yesterday' }
+            ],
+            'aether-vanguard': [
+                { from: 'sender', text: 'Can we test the new roguelite boss state machine this week?', time: 'Yesterday' }
+            ],
+            'scrape-forge': [
+                { from: 'sender', text: 'The Python ETL pipeline processed 1.2M records smoothly. Thanks!', time: '2 days ago' }
+            ],
+            'terrain-architect': [
+                { from: 'sender', text: 'Spline road mesh extrusion saved our level artists hours of work.', time: '3 days ago' }
+            ]
+        };
+
+        function loadChatThreads() {
+            try {
+                const raw = localStorage.getItem(CHAT_STORAGE_KEY);
+                if (!raw) return { ...defaultChatThreads };
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return { ...defaultChatThreads };
+                return { ...defaultChatThreads, ...parsed };
+            } catch (_) {
+                return { ...defaultChatThreads };
+            }
+        }
+
+        function saveChatThreads() {
+            try {
+                localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(privateChatThreads));
+            } catch (_) {}
+        }
+
+        let unreadCounts = (() => {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(UNREAD_STORAGE_KEY));
+                if (!parsed || typeof parsed !== 'object') {
+                    return { 'rockstar-archives': 1, 'apex-motorsport-raceway': 1 };
+                }
+                return parsed;
+            } catch (_) {
+                return { 'rockstar-archives': 1, 'apex-motorsport-raceway': 1 };
+            }
+        })();
+
+        function saveUnreadCounts() {
+            try {
+                localStorage.setItem(UNREAD_STORAGE_KEY, JSON.stringify(unreadCounts));
+            } catch (_) {}
+        }
+
+        const privateChatThreads = loadChatThreads();
+
+        function ensurePortalProjectsInitialized() {
+            if (!Array.isArray(window.portalProjects) || window.portalProjects.length === 0) {
+                window.portalProjects = projectsData.map(p => ({
+                    id: p.id,
+                    title: p.title,
+                    category: p.category === 'software' ? 'Software & Web' : 'Game Dev',
+                    senderName: p.senderName,
+                    senderEmail: p.senderEmail,
+                    summary: p.summary,
+                    timestamp: p.year,
+                    image: p.image || null
+                }));
+            }
+            return window.portalProjects;
+        }
+
+        let activePortalProjectId = projectsData[0].id;
+
+        function updateUnreadBadges() {
+            const total = Object.values(unreadCounts).reduce((sum, n) => sum + (Number(n) || 0), 0);
+            ['nav-chat-unread-badge', 'mobile-chat-unread-badge'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                if (total > 0) {
+                    el.textContent = total;
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+        }
+
+        function openPrivateChatDrawer(projectId = null) {
+            const list = ensurePortalProjectsInitialized();
+            const mobileMenuEl = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            if (mobileMenuEl) mobileMenuEl.classList.add('hidden');
+            if (openIcon) openIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+
+            if (projectId && list.some(p => p.id === projectId)) {
+                activePortalProjectId = projectId;
+            } else if (!list.some(p => p.id === activePortalProjectId)) {
+                activePortalProjectId = list[0].id;
+            }
+
+            if (!privateChatThreads[activePortalProjectId]) {
+                privateChatThreads[activePortalProjectId] = defaultChatThreads[activePortalProjectId]
+                    ? [...defaultChatThreads[activePortalProjectId]]
+                    : [];
+            }
+
+            // Clear unread badge for active thread
+            unreadCounts[activePortalProjectId] = 0;
+            saveUnreadCounts();
+            updateUnreadBadges();
+
+            const pill = document.getElementById('minimized-chat-pill');
+            if (pill) {
+                pill.classList.add('hidden');
+                pill.classList.remove('flex');
+                pill.style.display = 'none';
+            }
+
+            const modal = document.getElementById('private-chat-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                modal.style.display = 'flex';
+                modal.style.zIndex = '9999';
+            }
+
+            renderDrawerThreadTabs();
+            renderDrawerChatMessages(activePortalProjectId);
+            if (typeof renderPortalProjectsList === 'function') renderPortalProjectsList();
+            if (typeof selectPortalProject === 'function') selectPortalProject(activePortalProjectId);
+        }
+
+        function closePrivateChatDrawer() {
+            const modal = document.getElementById('private-chat-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            modal.style.display = 'none';
+        }
+
+        function minimizePrivateChatDrawer() {
+            closePrivateChatDrawer();
+            const list = ensurePortalProjectsInitialized();
+            const proj = list.find(p => p.id === activePortalProjectId);
+            const pill = document.getElementById('minimized-chat-pill');
+            if (!pill) return;
+            document.getElementById('minimized-chat-label').textContent = proj ? `Chat: ${proj.senderName}` : 'Private Chat';
+            pill.classList.remove('hidden');
+            pill.classList.add('flex');
+            pill.style.display = 'flex';
+        }
+
+        function restorePrivateChatDrawer() {
+            openPrivateChatDrawer(activePortalProjectId);
+        }
+
+        function applyQuickReply(text) {
+            const input = document.getElementById('drawer-chat-input');
+            if (!input) return;
+            input.value = text;
+            input.focus();
+        }
+
+        function renderDrawerThreadTabs() {
+            const list = ensurePortalProjectsInitialized();
+            const tabsEl = document.getElementById('drawer-thread-tabs');
+            if (!tabsEl) return;
+            if (list.length === 0) {
+                tabsEl.innerHTML = `<span class="text-[11px] font-mono text-slate-500">No contacts yet. Add a real person above to start a private chat.</span>`;
+                return;
+            }
+            tabsEl.innerHTML = list.map(proj => {
+                const active = proj.id === activePortalProjectId;
+                const unread = unreadCounts[proj.id] || 0;
+                return `
+                    <button type="button" onclick="openPrivateChatDrawer('${proj.id}')" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-mono border flex items-center gap-1.5 transition-colors ${active ? 'bg-brandTeal/20 border-brandTeal text-white font-semibold' : 'bg-surface border-borderSlate text-slate-400 hover:text-white'}">
+                        <span>${proj.senderName}</span>
+                        ${unread > 0 ? `<span class="px-1.5 rounded-full bg-brandBlue text-white text-[10px]">${unread}</span>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderDrawerChatMessages(projectId) {
+            const list = ensurePortalProjectsInitialized();
+            const proj = list.find(p => p.id === projectId);
+            if (proj) {
+                const initials = proj.senderName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+                document.getElementById('drawer-chat-avatar').textContent = initials || 'CL';
+                document.getElementById('drawer-chat-sender').textContent = `${proj.senderName} (${proj.senderEmail})`;
+                document.getElementById('drawer-chat-project').textContent = `Project: ${proj.title}`;
+            } else {
+                document.getElementById('drawer-chat-avatar').textContent = '--';
+                document.getElementById('drawer-chat-sender').textContent = 'No Real Contact Selected';
+                document.getElementById('drawer-chat-project').textContent = 'Add a person above or submit a project inquiry';
+            }
+
+            const box = document.getElementById('drawer-chat-messages');
+            if (!box) return;
+            const messages = (projectId && privateChatThreads[projectId]) ? privateChatThreads[projectId] : [];
+            if (messages.length === 0) {
+                box.innerHTML = `<div class="text-center text-xs font-mono text-slate-500 py-10">No messages yet. Send your first real message below.</div>`;
+                return;
+            }
+
+            box.innerHTML = messages.map(m => {
+                const isDev = m.from === 'dev';
+                return isDev
+                    ? `<div class="flex flex-col items-end"><div class="max-w-[82%] px-4 py-3 rounded-2xl rounded-br-sm bg-brandBlue text-white text-sm leading-relaxed">${m.text}</div><span class="text-[10px] font-mono text-slate-500 mt-1">PROFFESION (You) &bull; ${m.time}</span></div>`
+                    : `<div class="flex flex-col items-start"><div class="max-w-[82%] px-4 py-3 rounded-2xl rounded-bl-sm bg-surface border border-borderSlate text-slate-200 text-sm leading-relaxed">${m.text}</div><span class="text-[10px] font-mono text-slate-500 mt-1">Client &bull; ${m.time}</span></div>`;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendDrawerChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('drawer-chat-input');
+            const text = input.value.trim();
+            if (!text || !activePortalProjectId) {
+                showToast('Add a real person first to send a private message.');
+                return;
+            }
+
+            if (!privateChatThreads[activePortalProjectId]) privateChatThreads[activePortalProjectId] = [];
+            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            privateChatThreads[activePortalProjectId].push({ from: 'dev', text, time: now });
+            saveChatThreads();
+
+            input.value = '';
+            renderDrawerChatMessages(activePortalProjectId);
+            if (typeof renderChatMessages === 'function') renderChatMessages(activePortalProjectId);
+            if (typeof renderPortalProjectsList === 'function') renderPortalProjectsList();
+        }
+
+        function renderDrawerChatMessages(projectId) {
+            const list = ensurePortalProjectsInitialized();
+            const proj = list.find(p => p.id === projectId);
+            if (proj) {
+                const initials = proj.senderName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+                document.getElementById('drawer-chat-avatar').textContent = initials || 'CL';
+                document.getElementById('drawer-chat-sender').textContent = `${proj.senderName} (${proj.senderEmail})`;
+                document.getElementById('drawer-chat-project').textContent = `Project: ${proj.title}`;
+            }
+
+            const box = document.getElementById('drawer-chat-messages');
+            if (!box) return;
+            const messages = privateChatThreads[projectId] || [];
+            if (messages.length === 0) {
+                box.innerHTML = `<div class="text-center text-xs font-mono text-slate-500 py-10">No messages yet. Start the private conversation below.</div>`;
+                return;
+            }
+
+            box.innerHTML = messages.map(m => {
+                const isDev = m.from === 'dev';
+                return isDev
+                    ? `<div class="flex flex-col items-end"><div class="max-w-[82%] px-4 py-3 rounded-2xl rounded-br-sm bg-brandBlue text-white text-sm leading-relaxed">${m.text}</div><span class="text-[10px] font-mono text-slate-500 mt-1">PROFFESION (You) &bull; ${m.time}</span></div>`
+                    : `<div class="flex flex-col items-start"><div class="max-w-[82%] px-4 py-3 rounded-2xl rounded-bl-sm bg-surface border border-borderSlate text-slate-200 text-sm leading-relaxed">${m.text}</div><span class="text-[10px] font-mono text-slate-500 mt-1">Project Sender &bull; ${m.time}</span></div>`;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendDrawerChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('drawer-chat-input');
+            const text = input.value.trim();
+            if (!text || !activePortalProjectId) return;
+
+            if (!privateChatThreads[activePortalProjectId]) privateChatThreads[activePortalProjectId] = [];
+            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            privateChatThreads[activePortalProjectId].push({ from: 'dev', text, time: now });
+            saveChatThreads();
+
+            input.value = '';
+            renderDrawerChatMessages(activePortalProjectId);
+            if (typeof renderChatMessages === 'function') renderChatMessages(activePortalProjectId);
+            if (typeof renderPortalProjectsList === 'function') renderPortalProjectsList();
+
+            const currentProjId = activePortalProjectId;
+            setTimeout(() => {
+                const list = ensurePortalProjectsInitialized();
+                const proj = list.find(p => p.id === currentProjId);
+                if (!proj) return;
+                const replyTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                privateChatThreads[currentProjId].push({
+                    from: 'sender',
+                    text: `Thanks PROFFESION! Got your message regarding "${proj.title}". Let's proceed with those details.`,
+                    time: replyTime
+                });
+                saveChatThreads();
+                if (activePortalProjectId === currentProjId) {
+                    renderDrawerChatMessages(currentProjId);
+                    if (typeof renderChatMessages === 'function') renderChatMessages(currentProjId);
+                } else {
+                    unreadCounts[currentProjId] = (unreadCounts[currentProjId] || 0) + 1;
+                    saveUnreadCounts();
+                    updateUnreadBadges();
+                }
+                renderDrawerThreadTabs();
+                if (typeof renderPortalProjectsList === 'function') renderPortalProjectsList();
+            }, 900);
+        }
+
+        // Expose global aliases for external or fallback calls
+        window.openPrivateChat = openPrivateChatDrawer;
+        window.openPrivateChatDrawer = openPrivateChatDrawer;
+
+        // Delegated click fallback so every Private Chat trigger always opens
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('[data-open-private-chat], #nav-private-chat-btn, #mobile-private-chat-btn');
+            if (!trigger) return;
+            const projId = trigger.getAttribute('data-open-private-chat') || activePortalProjectId;
+            openPrivateChatDrawer(projId);
+        });
+
+        document.getElementById('private-chat-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'private-chat-modal') closePrivateChatDrawer();
+        });
+
+        function openAiDeveloperPortal(projectId = null) {
+            ensurePortalProjectsInitialized();
+            const mobileMenuEl = document.getElementById('mobile-menu');
+            const openIcon = document.getElementById('menu-icon-open');
+            const closeIcon = document.getElementById('menu-icon-close');
+            if (mobileMenuEl) mobileMenuEl.classList.add('hidden');
+            if (openIcon) openIcon.classList.remove('hidden');
+            if (closeIcon) closeIcon.classList.add('hidden');
+
+            document.getElementById('main-portfolio-view').classList.add('hidden');
+            document.getElementById('ai-developer-portal').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (projectId) {
+                activePortalProjectId = projectId;
+            }
+            renderPortalProjectsList();
+            selectPortalProject(activePortalProjectId);
+        }
+
+        window.openAiDeveloperPortal = openAiDeveloperPortal;
+
+        function showMainPortfolioView() {
+            document.getElementById('ai-developer-portal').classList.add('hidden');
+            document.getElementById('main-portfolio-view').classList.remove('hidden');
+        }
+
+        function toggleNewProjectDrawer() {
+            const drawer = document.getElementById('ai-submit-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function renderPortalProjectsList() {
+            const listEl = document.getElementById('portal-projects-list');
+            document.getElementById('portal-project-count').textContent = portalProjects.length;
+
+            listEl.innerHTML = portalProjects.map(proj => {
+                const isSelected = proj.id === activePortalProjectId;
+                const threadCount = (privateChatThreads[proj.id] || []).length;
+                const activeClasses = isSelected
+                    ? 'bg-surfaceHover border-brandBlue shadow-md'
+                    : 'bg-surface border-borderSlate hover:border-slate-600';
+
+                return `
+                    <div onclick="selectPortalProject('${proj.id}')" class="p-4 rounded-xl border cursor-pointer transition-all ${activeClasses}">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2 py-0.5 rounded bg-midnight border border-borderSlate font-mono text-[10px] text-brandBlue">
+                                ${proj.category}
+                            </span>
+                            <span class="text-[11px] font-mono text-brandTeal">
+                                ${threadCount} msg${threadCount === 1 ? '' : 's'}
+                            </span>
+                        </div>
+                        <h4 class="font-bold text-white text-sm mt-2">${proj.title}</h4>
+                        <p class="text-xs text-slate-400 mt-1 line-clamp-2">${proj.summary}</p>
+                        <div class="mt-3 pt-2.5 border-t border-borderSlate/70 flex items-center justify-between text-[11px] font-mono">
+                            <span class="text-slate-300">By: <strong class="text-white">${proj.senderName}</strong></span>
+                            <span class="text-brandBlue font-semibold">Open Private Chat &rarr;</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectPortalProject(projectId) {
+            const proj = portalProjects.find(p => p.id === projectId);
+            if (!proj) return;
+            activePortalProjectId = projectId;
+
+            const initials = proj.senderName.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+            document.getElementById('chat-avatar').textContent = initials || 'CL';
+            document.getElementById('chat-sender-name').textContent = `${proj.senderName} (${proj.senderEmail})`;
+            document.getElementById('chat-project-meta').textContent = `Project: ${proj.title}`;
+            document.getElementById('chat-brief-text').textContent = proj.summary;
+            document.getElementById('chat-brief-tag').textContent = proj.category;
+
+            renderPortalProjectsList();
+            renderChatMessages(projectId);
+        }
+
+        function renderChatMessages(projectId) {
+            const box = document.getElementById('chat-messages-box');
+            const messages = privateChatThreads[projectId] || [];
+
+            if (messages.length === 0) {
+                box.innerHTML = `<div class="text-center text-xs font-mono text-slate-500 py-10">No messages yet. Start the private conversation below.</div>`;
+                return;
+            }
+
+            box.innerHTML = messages.map(m => {
+                const isDev = m.from === 'dev';
+                if (isDev) {
+                    return `
+                        <div class="flex flex-col items-end">
+                            <div class="max-w-[82%] px-4 py-3 rounded-2xl rounded-br-sm bg-brandBlue text-white text-sm leading-relaxed">
+                                ${m.text}
+                            </div>
+                            <span class="text-[10px] font-mono text-slate-500 mt-1">PROFFESION (You) &bull; ${m.time}</span>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="flex flex-col items-start">
+                            <div class="max-w-[82%] px-4 py-3 rounded-2xl rounded-bl-sm bg-surface border border-borderSlate text-slate-200 text-sm leading-relaxed">
+                                ${m.text}
+                            </div>
+                            <span class="text-[10px] font-mono text-slate-500 mt-1">Project Sender &bull; ${m.time}</span>
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function sendPrivateChatMessage(e) {
+            e.preventDefault();
+            const input = document.getElementById('private-chat-input');
+            const text = input.value.trim();
+            if (!text || !activePortalProjectId) {
+                showToast('Add a real person first to send a private message.');
+                return;
+            }
+
+            if (!privateChatThreads[activePortalProjectId]) {
+                privateChatThreads[activePortalProjectId] = [];
+            }
+
+            const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            privateChatThreads[activePortalProjectId].push({
+                from: 'dev',
+                text,
+                time: now
+            });
+            saveChatThreads();
+
+            input.value = '';
+            renderChatMessages(activePortalProjectId);
+            renderPortalProjectsList();
+        }
+
+        function handlePortalProjectSubmit(e) {
+            e.preventDefault();
+            const senderName = document.getElementById('portal-sender-name').value.trim();
+            const senderEmail = document.getElementById('portal-sender-email').value.trim();
+            const title = document.getElementById('portal-project-title').value.trim();
+            const category = document.getElementById('portal-project-cat').value;
+            const summary = document.getElementById('portal-project-desc').value.trim();
+
+            const newId = 'proj-' + Date.now();
+            portalProjects.unshift({
+                id: newId,
+                title,
+                category,
+                senderName,
+                senderEmail,
+                summary,
+                timestamp: 'Just now'
+            });
+            saveRealContacts(portalProjects);
+
+            privateChatThreads[newId] = [
+                {
+                    from: 'sender',
+                    text: `Hi PROFFESION! I just submitted "${title}". ${summary}`,
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                }
+            ];
+            saveChatThreads();
+
+            e.target.reset();
+            toggleNewProjectDrawer();
+            selectPortalProject(newId);
+            openPrivateChatDrawer(newId);
+            showToast('Project submitted! Private chat thread opened.');
+        }
+
+        function copyActiveSenderEmail() {
+            const proj = portalProjects.find(p => p.id === activePortalProjectId);
+            if (!proj) return;
+            const tempInput = document.createElement('textarea');
+            tempInput.value = proj.senderEmail;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(`Copied sender email: ${proj.senderEmail}`);
+        }
+
+        const portalProjects = ensurePortalProjectsInitialized();
+
+        function copyDirectEmail() {
+            const email = 'hjwbwh45@gmail.com';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast('Copied: hjwbwh45@gmail.com');
+        }
+
+        function showToast(message) {
+            const banner = document.getElementById('toast-banner');
+            document.getElementById('toast-message').textContent = message;
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+            setTimeout(() => {
+                banner.classList.add('hidden');
+                banner.classList.remove('flex');
+            }, 3200);
+        }
+
+        function copyTextToClipboard(elementId, successMsg) {
+            const text = document.getElementById(elementId).textContent.trim();
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(successMsg);
+        }
+
+        function prefillInquiry(category) {
+            const select = document.getElementById('project-category');
+            select.value = category;
+        }
+
+        function handleInquirySubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('client-name').value.trim();
+            const email = document.getElementById('client-email').value.trim();
+            const category = document.getElementById('project-category').value;
+            const budget = document.getElementById('project-budget').value;
+            const details = document.getElementById('project-details').value.trim();
+
+            const newId = 'inquiry-' + Date.now();
+            portalProjects.unshift({
+                id: newId,
+                title: `${category} Inquiry (${budget})`,
+                category,
+                senderName: name,
+                senderEmail: email,
+                summary: details,
+                timestamp: 'Just now'
+            });
+            saveRealContacts(portalProjects);
+
+            privateChatThreads[newId] = [
+                {
+                    from: 'sender',
+                    text: `Hi PROFFESION! ${details} (Budget: ${budget})`,
+                    time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                }
+            ];
+            saveChatThreads();
+
+            e.target.reset();
+            showToast('Project submitted! Opening private chat...');
+            openAiDeveloperPortal(newId);
+        }
+
+        function generateFiverrBrief() {
+            const formattedBrief = `Hi PROFFESION (hjwbwh45@gmail.com),\n\nI'd like to discuss a Software / Game Development project.\n• Project Type: [Web App / Desktop / API / Game]\n• Target Platform: [PC / Web / iOS / Android]\n• Timeline & Scope: [Details]`;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = formattedBrief;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Fiverr project brief copied to clipboard!');
+        }
+
+        /* -------------------------------------------------------------------
+           6. HERO BACKGROUND SUBTLE INTERACTIVE NODE NETWORK
+        ------------------------------------------------------------------- */
+        function initHeroCanvas() {
+            const canvas = document.getElementById('hero-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+            const mouse = { x: -1000, y: -1000 };
+
+            function resize() {
+                width = canvas.width = canvas.parentElement.offsetWidth;
+                height = canvas.height = canvas.parentElement.offsetHeight;
+                const count = Math.min(45, Math.floor((width * height) / 22000));
+                particles = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 1.8 + 1
+                }));
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('mousemove', (e) => {
+                const rect = canvas.getBoundingClientRect();
+                mouse.x = e.clientX - rect.left;
+                mouse.y = e.clientY - rect.top;
+            });
+
+            resize();
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = '#3B82F6';
+                    ctx.fill();
+
+                    // Connect nearby nodes
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                        if (dist < 130) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(59, 130, 246, ${0.18 * (1 - dist / 130)})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    }
+
+                    // Subtle interaction with cursor
+                    const mouseDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+                    if (mouseDist < 160) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(mouse.x, mouse.y);
+                        ctx.strokeStyle = `rgba(16, 185, 129, ${0.3 * (1 - mouseDist / 160)})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        }
+
+        /* -------------------------------------------------------------------
+           7. PLAYABLE INTERACTIVE PHYSICS SANDBOX ("CORE BREAKER")
+        ------------------------------------------------------------------- */
+        const sandbox = {
+            canvas: null,
+            ctx: null,
+            width: 0,
+            height: 0,
+            running: false,
+            score: 0,
+            highScore: 0,
+            paddle: { x: 0, y: 0, w: 110, h: 12, speed: 8 },
+            ball: { x: 0, y: 0, r: 7, vx: 4.2, vy: -4.2 },
+            bricks: [],
+            particles: [],
+            keys: { left: false, right: false }
+        };
+
+        function setupSandboxBricks() {
+            sandbox.bricks = [];
+            const rows = 3;
+            const cols = sandbox.width < 520 ? 5 : 8;
+            const padding = 10;
+            const offsetTop = 36;
+            const offsetLeft = 24;
+            const availableW = sandbox.width - offsetLeft * 2 - padding * (cols - 1);
+            const brickW = availableW / cols;
+            const brickH = 18;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    sandbox.bricks.push({
+                        x: offsetLeft + c * (brickW + padding),
+                        y: offsetTop + r * (brickH + padding),
+                        w: brickW,
+                        h: brickH,
+                        active: true,
+                        color: r === 0 ? '#3B82F6' : (r === 1 ? '#10B981' : '#334155')
+                    });
+                }
+            }
+            document.getElementById('hud-nodes').textContent = sandbox.bricks.length;
+        }
+
+        function resizeSandbox() {
+            const wrapper = document.getElementById('sandbox-wrapper');
+            sandbox.width = sandbox.canvas.width = wrapper.offsetWidth;
+            sandbox.height = sandbox.canvas.height = wrapper.offsetHeight;
+            sandbox.paddle.w = Math.min(120, Math.max(80, sandbox.width * 0.16));
+            sandbox.paddle.y = sandbox.height - 28;
+            sandbox.paddle.x = (sandbox.width - sandbox.paddle.w) / 2;
+
+            if (!sandbox.running) {
+                sandbox.ball.x = sandbox.width / 2;
+                sandbox.ball.y = sandbox.paddle.y - 12;
+                setupSandboxBricks();
+                drawSandboxFrame();
+            }
+        }
+
+        function toggleSandboxGame() {
+            const overlay = document.getElementById('sandbox-overlay');
+            const btn = document.getElementById('sandbox-start-btn');
+
+            if (!sandbox.running) {
+                sandbox.running = true;
+                overlay.classList.add('hidden');
+                btn.textContent = 'Pause Demo';
+                if (sandbox.bricks.filter(b => b.active).length === 0) {
+                    setupSandboxBricks();
+                }
+            } else {
+                sandbox.running = false;
+                overlay.classList.remove('hidden');
+                btn.textContent = 'Resume Demo';
+            }
+        }
+
+        function resetSandboxGame() {
+            sandbox.running = false;
+            sandbox.score = 0;
+            document.getElementById('hud-score').textContent = '0';
+            document.getElementById('sandbox-overlay').classList.remove('hidden');
+            document.getElementById('sandbox-start-btn').textContent = 'Start Arcade Demo';
+            sandbox.ball.vx = 4.2 * (Math.random() > 0.5 ? 1 : -1);
+            sandbox.ball.vy = -4.2;
+            sandbox.particles = [];
+            resizeSandbox();
+        }
+
+        function spawnImpactParticles(x, y, color) {
+            for (let i = 0; i < 10; i++) {
+                sandbox.particles.push({
+                    x,
+                    y,
+                    vx: (Math.random() - 0.5) * 5,
+                    vy: (Math.random() - 0.5) * 5,
+                    life: 1.0,
+                    color
+                });
+            }
+        }
+
+        function updateSandboxPhysics() {
+            if (!sandbox.running) return;
+
+            // Keyboard paddle movement
+            if (sandbox.keys.left) sandbox.paddle.x -= sandbox.paddle.speed;
+            if (sandbox.keys.right) sandbox.paddle.x += sandbox.paddle.speed;
+            sandbox.paddle.x = Math.max(8, Math.min(sandbox.width - sandbox.paddle.w - 8, sandbox.paddle.x));
+
+            // Move ball
+            sandbox.ball.x += sandbox.ball.vx;
+            sandbox.ball.y += sandbox.ball.vy;
+
+            // Wall collisions
+            if (sandbox.ball.x - sandbox.ball.r < 0 || sandbox.ball.x + sandbox.ball.r > sandbox.width) {
+                sandbox.ball.vx *= -1;
+            }
+            if (sandbox.ball.y - sandbox.ball.r < 0) {
+                sandbox.ball.vy *= -1;
+            }
+
+            // Paddle collision with angle deflection
+            if (
+                sandbox.ball.vy > 0 &&
+                sandbox.ball.y + sandbox.ball.r >= sandbox.paddle.y &&
+                sandbox.ball.y - sandbox.ball.r <= sandbox.paddle.y + sandbox.paddle.h &&
+                sandbox.ball.x >= sandbox.paddle.x &&
+                sandbox.ball.x <= sandbox.paddle.x + sandbox.paddle.w
+            ) {
+                const hitOffset = (sandbox.ball.x - (sandbox.paddle.x + sandbox.paddle.w / 2)) / (sandbox.paddle.w / 2);
+                const speed = Math.min(7.5, Math.hypot(sandbox.ball.vx, sandbox.ball.vy) * 1.02);
+                const angle = hitOffset * (Math.PI / 3);
+                sandbox.ball.vx = speed * Math.sin(angle);
+                sandbox.ball.vy = -Math.abs(speed * Math.cos(angle));
+                spawnImpactParticles(sandbox.ball.x, sandbox.paddle.y, '#10B981');
+            }
+
+            // Brick collisions
+            let activeCount = 0;
+            for (const b of sandbox.bricks) {
+                if (!b.active) continue;
+                activeCount++;
+                if (
+                    sandbox.ball.x + sandbox.ball.r > b.x &&
+                    sandbox.ball.x - sandbox.ball.r < b.x + b.w &&
+                    sandbox.ball.y + sandbox.ball.r > b.y &&
+                    sandbox.ball.y - sandbox.ball.r < b.y + b.h
+                ) {
+                    b.active = false;
+                    activeCount--;
+                    sandbox.ball.vy *= -1;
+                    sandbox.score += 100;
+                    if (sandbox.score > sandbox.highScore) {
+                        sandbox.highScore = sandbox.score;
+                        document.getElementById('hud-high').textContent = sandbox.highScore;
+                    }
+                    document.getElementById('hud-score').textContent = sandbox.score;
+                    document.getElementById('hud-nodes').textContent = activeCount;
+                    spawnImpactParticles(b.x + b.w / 2, b.y + b.h / 2, b.color);
+                    break;
+                }
+            }
+
+            // Respawn wave if cleared
+            if (activeCount === 0) {
+                setupSandboxBricks();
+            }
+
+            // Bottom out reset
+            if (sandbox.ball.y - sandbox.ball.r > sandbox.height) {
+                sandbox.score = 0;
+                document.getElementById('hud-score').textContent = '0';
+                sandbox.ball.x = sandbox.paddle.x + sandbox.paddle.w / 2;
+                sandbox.ball.y = sandbox.paddle.y - 14;
+                sandbox.ball.vx = 4.2 * (Math.random() > 0.5 ? 1 : -1);
+                sandbox.ball.vy = -4.2;
+            }
+
+            // Update particles
+            for (let i = sandbox.particles.length - 1; i >= 0; i--) {
+                const pt = sandbox.particles[i];
+                pt.x += pt.vx;
+                pt.y += pt.vy;
+                pt.life -= 0.035;
+                if (pt.life <= 0) sandbox.particles.splice(i, 1);
+            }
+        }
+
+        function drawSandboxFrame() {
+            const ctx = sandbox.ctx;
+            ctx.clearRect(0, 0, sandbox.width, sandbox.height);
+
+            // Subtle technical grid inside game canvas
+            ctx.strokeStyle = 'rgba(30, 41, 59, 0.35)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x < sandbox.width; x += 40) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, sandbox.height);
+                ctx.stroke();
+            }
+
+            // Draw bricks
+            for (const b of sandbox.bricks) {
+                if (!b.active) continue;
+                ctx.fillStyle = b.color;
+                ctx.beginPath();
+                ctx.roundRect(b.x, b.y, b.w, b.h, 4);
+                ctx.fill();
+            }
+
+            // Draw deflector paddle
+            ctx.fillStyle = '#F8FAFC';
+            ctx.beginPath();
+            ctx.roundRect(sandbox.paddle.x, sandbox.paddle.y, sandbox.paddle.w, sandbox.paddle.h, 6);
+            ctx.fill();
+
+            // Draw kinetic ball
+            ctx.fillStyle = '#10B981';
+            ctx.beginPath();
+            ctx.arc(sandbox.ball.x, sandbox.ball.y, sandbox.ball.r, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw collision sparks
+            for (const pt of sandbox.particles) {
+                ctx.globalAlpha = Math.max(0, pt.life);
+                ctx.fillStyle = pt.color;
+                ctx.fillRect(pt.x, pt.y, 3, 3);
+            }
+            ctx.globalAlpha = 1;
+        }
+
+        function sandboxLoop() {
+            updateSandboxPhysics();
+            drawSandboxFrame();
+            requestAnimationFrame(sandboxLoop);
+        }
+
+        function initGameSandbox() {
+            sandbox.canvas = document.getElementById('game-sandbox-canvas');
+            sandbox.ctx = sandbox.canvas.getContext('2d');
+
+            // Pointer / Mouse tracking
+            sandbox.canvas.addEventListener('mousemove', (e) => {
+                const rect = sandbox.canvas.getBoundingClientRect();
+                const relX = e.clientX - rect.left;
+                sandbox.paddle.x = Math.max(8, Math.min(sandbox.width - sandbox.paddle.w - 8, relX - sandbox.paddle.w / 2));
+            });
+
+            // Touch tracking for mobile devices
+            sandbox.canvas.addEventListener('touchmove', (e) => {
+                if (e.touches.length > 0) {
+                    const rect = sandbox.canvas.getBoundingClientRect();
+                    const relX = e.touches[0].clientX - rect.left;
+                    sandbox.paddle.x = Math.max(8, Math.min(sandbox.width - sandbox.paddle.w - 8, relX - sandbox.paddle.w / 2));
+                }
+            }, { passive: true });
+
+            // Keyboard arrow support
+            window.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') sandbox.keys.left = true;
+                if (e.key === 'ArrowRight') sandbox.keys.right = true;
+            });
+            window.addEventListener('keyup', (e) => {
+                if (e.key === 'ArrowLeft') sandbox.keys.left = false;
+                if (e.key === 'ArrowRight') sandbox.keys.right = false;
+            });
+
+            window.addEventListener('resize', resizeSandbox);
+            resizeSandbox();
+            sandboxLoop();
+        }
+
+        // Start canvases after window load
+        window.onload = function () {
+            initHeroCanvas();
+            initGameSandbox();
+        };
+    </script>
+</body>
+</html>
